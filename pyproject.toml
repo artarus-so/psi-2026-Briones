@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psi-lab"
+version = "0.2.0"
+description = "Laboratorio 2 de Procesamiento de Senales e Imagenes (13318), USACH"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Alexander Eastman", email = "alexander.eastman@usach.cl" },
+    { name = "Juan Campos", email = "juan.campos.a@usach.cl" },
+    { name = "Francisco Briones", email = "francisco.briones.q@usach.cl" },
+    { name = "Nicolás Orellana", email = "nicolas.orellana.b@usach.cl" },
+]
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "astropy>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+psi-lab2 = "psi_lab.lab2.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+line-length = 100

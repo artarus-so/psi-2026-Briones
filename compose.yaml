@@ -1,0 +1,15 @@
+services:
+  tests:
+    build:
+      context: .
+      target: dev
+    image: psi-lab2:dev
+
+  lab2:
+    build:
+      context: .
+      target: runtime
+    image: psi-lab2:runtime
+    volumes:
+      - ${PSI_LAB2_DATOS:-./data/lab2}:/app/data/lab2:ro
+      - ./out:/app/out
